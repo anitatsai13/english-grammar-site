@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
 <title>英文文法學習網</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e8f8a">
@@ -13,10 +14,11 @@
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <style>
   :root{
-    --bg:#f2f7f7; --card:#ffffff; --ink:#1f2d2d; --muted:#5f7373;
-    --brand:#0e8f8a; --brand-d:#0a6b67; --brand-l:#e2f3f2;
-    --warn:#e8890c; --warn-bg:#fff7e8; --tip-bg:#f0faf4; --tip-bd:#3a9e63;
-    --ok:#2f9e5f; --bad:#d84a3f; --line:#dbe7e6; --shadow:0 4px 18px rgba(14,90,87,.08);
+    color-scheme:dark;
+    --bg:#0f172a; --card:#1e293b; --ink:#f1f5f9; --muted:#94a3b8;
+    --brand:#2dd4bf; --brand-d:#5eead4; --brand-l:#133836;
+    --warn:#fbbf24; --warn-bg:#33260b; --tip-bg:#0e2e20; --tip-bd:#1e6b47;
+    --ok:#4ade80; --bad:#f87171; --line:#334155; --shadow:0 6px 20px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -204,6 +206,14 @@
     .tabs{gap:6px}.tab{font-size:.9rem;padding:10px 4px}
   }
 .qf{margin:10px 0 2px;max-width:460px}.qf svg{width:100%;height:auto;display:block}
+.chip,.toc a,table.gt,.opt{background:#253349;color:var(--ink)}
+.chip.book{background:#133836}
+.tab,.btn.ghost{background:#253349;color:var(--muted)}
+.hl{background:#134e4a;color:#99f6e4}
+.opt.right,.fb.ok,.pgst.done{background:#0e2e20}
+.opt.wrong,.fb.no,.xp tr.mine td{background:#36171d}
+.xp .mn{background:#1e3a5f;border-left-color:#60a5fa}
+.qf svg{background:#ffffff;border-radius:8px;padding:4px}
 </style>
 </head>
 <body>
