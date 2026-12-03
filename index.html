@@ -18,21 +18,21 @@
 <style>
   :root{
     color-scheme:dark;
-    --bg:#0D1714; --card:#192E27; --ink:#F2FBF7; --muted:#9ED4BE;
-    --brand:#6EE7B7; --brand-d:#A7F3D0; --brand-l:#13382D;
-    --warn:#FBBF24; --warn-bg:#33260B; --tip-bg:#0E2E20; --tip-bd:#1E6B47;
-    --ok:#4ADE80; --bad:#F87171; --line:rgba(110,231,183,.18); --shadow:none;
+    --bg:#0F1115; --card:#1A1D24; --ink:#F4F5F7; --muted:#9CA3AF;
+    --brand:#6EE7B7; --brand-d:#A7F3D0; --brand-l:#1F242D;
+    --warn:#FBBF24; --warn-bg:#292214; --tip-bg:#16241E; --tip-bd:#34D399;
+    --ok:#4ADE80; --bad:#F87171; --line:rgba(255,255,255,.10); --shadow:none;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-family:"Plus Jakarta Sans","Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;
     background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.55;letter-spacing:-.01em}
-  header{background:#13221D;color:var(--ink);padding:26px 16px 20px;text-align:center;border-bottom:1px solid var(--line)}
+  header{background:#14161B;color:var(--ink);padding:26px 16px 20px;text-align:center;border-bottom:1px solid var(--line)}
   header h1{margin:0;font-size:1.75rem;letter-spacing:-.025em;font-weight:500}
-  header .hlink{display:inline-block;margin-top:10px;padding:6px 14px;border:1.5px solid rgba(110,231,183,.28);border-radius:12px;color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:500;background:rgba(52,211,153,.10);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  header .hlink{display:inline-block;margin-top:10px;padding:6px 14px;border:1.5px solid rgba(255,255,255,.16);border-radius:12px;color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:500;background:rgba(255,255,255,.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   header .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-  header .links a{color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:500;border:1.5px solid rgba(110,231,183,.28);border-radius:12px;padding:6px 14px;background:rgba(52,211,153,.10);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.15s}
-  header .links a:hover{background:rgba(110,231,183,.22);border-color:rgba(167,243,208,.6)}
+  header .links a{color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:500;border:1.5px solid rgba(255,255,255,.16);border-radius:12px;padding:6px 14px;background:rgba(255,255,255,.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.15s}
+  header .links a:hover{background:rgba(110,231,183,.16);border-color:rgba(110,231,183,.45)}
   header p{margin:6px 0 0;opacity:.85;font-size:.9rem}
   .wrap{max-width:920px;margin:0 auto;padding:14px 14px 40px}
   .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
@@ -210,22 +210,22 @@
     .tabs{gap:6px}.tab{font-size:.9rem;padding:10px 4px}
   }
 .qf{margin:10px 0 2px;max-width:460px}.qf svg{width:100%;height:auto;display:block}
-.gcard,.qcard,.qcfg{background:linear-gradient(180deg,rgba(52,211,153,.22) 0%,rgba(16,185,129,.12) 34%,rgba(25,46,39,.84) 72%,rgba(19,34,29,.96) 100%);border:1.5px solid rgba(110,231,183,.22);border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(209,250,229,.26),0 18px 40px rgba(0,0,0,.35)}
-.chip,.toc a,.tab,.btn.ghost,.opt{background:rgba(52,211,153,.09);color:var(--ink);border:1.5px solid rgba(110,231,183,.24);border-radius:12px;font-weight:500;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.chip.book{background:rgba(52,211,153,.16)}
-.tab.active,.chip.active,.chip.qunit.active,.btn.primary{background:rgba(110,231,183,.24);color:#ECFDF5;border:1.5px solid rgba(167,243,208,.68);font-weight:600;box-shadow:0 4px 16px rgba(52,211,153,.14)}
+.gcard,.qcard,.qcfg{background:linear-gradient(180deg,rgba(110,231,183,.13) 0%,rgba(255,255,255,.04) 28%,rgba(26,29,36,.88) 68%,rgba(15,17,21,.96) 100%);border:1.5px solid rgba(255,255,255,.12);border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(209,250,229,.22),0 18px 40px rgba(0,0,0,.35)}
+.chip,.toc a,.tab,.btn.ghost,.opt{background:rgba(255,255,255,.05);color:var(--ink);border:1.5px solid rgba(255,255,255,.14);border-radius:12px;font-weight:500;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip.book{background:rgba(110,231,183,.09)}
+.tab.active,.chip.active,.chip.qunit.active,.btn.primary{background:rgba(110,231,183,.20);color:#ECFDF5;border:1.5px solid rgba(110,231,183,.58);font-weight:600;box-shadow:0 4px 16px rgba(110,231,183,.10)}
 .btn.primary,.prac,.gcard h2,.xroot,.src{border-radius:9999px}
-.gcard h2,.xroot,.src,.prac{background:#D1FAE5;color:#064E3B;font-weight:600}
-.uhead{background:rgba(52,211,153,.14);color:#ECFDF5;border:1.5px solid rgba(110,231,183,.32);border-radius:16px}
-table.gt{background:#13221D;color:var(--ink)}
-.hl{background:#134e4a;color:#99f6e4}
+.gcard h2,.xroot,.src,.prac{background:#D1FAE5;color:#111318;font-weight:600}
+.uhead{background:#1B1F27;color:#F4F5F7;border:1.5px solid rgba(255,255,255,.12);border-radius:16px}
+table.gt{background:#14161B;color:var(--ink)}
+.hl{background:rgba(110,231,183,.16);color:#A7F3D0}
 .xleaf span{color:var(--muted)}
 .en{color:#A7F3D0}
 .rd{color:#fca5a5}
-.opt.right,.fb.ok,.pgst.done{background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.45)}
-.opt.wrong,.fb.no,.xp tr.mine td{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.45)}
-.xp .mn{background:#142F25;border-left-color:#6EE7B7}
-.searchbar input{border-radius:16px;border:1.5px solid var(--line);background:#13221D;color:var(--ink)}
+.opt.right,.fb.ok,.pgst.done{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.4)}
+.opt.wrong,.fb.no,.xp tr.mine td{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.4)}
+.xp .mn{background:#1A2029;border-left-color:#6EE7B7}
+.searchbar input{border-radius:16px;border:1.5px solid var(--line);background:#14161B;color:var(--ink)}
 .qf svg{background:#ffffff;border-radius:8px;padding:4px}
 </style>
 </head>
