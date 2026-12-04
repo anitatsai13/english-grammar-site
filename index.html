@@ -27,14 +27,15 @@
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-family:"Plus Jakarta Sans","Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;
     background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.55;letter-spacing:-.01em}
-  header{background:#162640;color:var(--ink);padding:24px 16px 18px;text-align:center;border-bottom:1px solid #2b3d5c}
-  header h1{margin:0;font-size:1.75rem;letter-spacing:-.025em;font-weight:700}
-  header .hlink{display:inline-block;margin-top:10px;padding:6px 14px;border:1px solid #3b5580;border-radius:10px;color:#93c5fd;text-decoration:none;font-size:.82rem;font-weight:600;background:#1e293b}
-  header .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-  header .links a{color:#e2e8f0;text-decoration:none;font-size:.82rem;font-weight:600;border:1px solid #3b5580;border-radius:10px;padding:6px 14px;background:#1e293b;transition:.15s}
+  header{position:sticky;top:0;z-index:40;background:rgba(22,38,64,.92);backdrop-filter:blur(10px);color:var(--ink);padding:10px 16px;border-bottom:1px solid #2b3d5c}
+  .hinner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hbrand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  header h1{margin:0;font-size:1.25rem;letter-spacing:-.02em;font-weight:700}
+  header p{margin:0;opacity:.78;font-size:.82rem}
+  header .links{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+  header .links a{color:#e2e8f0;text-decoration:none;font-size:.8rem;font-weight:600;border:1px solid #3b5580;border-radius:10px;padding:5px 12px;background:#1e293b;transition:.15s}
   header .links a:hover{background:#205bd8;color:#ffffff;border-color:#205bd8}
-  header p{margin:6px 0 0;opacity:.85;font-size:.9rem}
-  .wrap{max-width:920px;margin:0 auto;padding:14px 14px 40px}
+  .wrap{max-width:1160px;margin:0 auto;padding:14px 16px 56px}
   .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
   .chip{padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;
     color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:.15s}
@@ -109,9 +110,9 @@
   .hl{background:#d9f2ef;border-radius:4px;padding:0 3px;font-weight:600;-webkit-text-stroke:0}
   .rd{color:#d84a3f;font-weight:600;-webkit-text-stroke:0}
   b.kw{color:var(--brand-d)}
-  .ng{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:8px;padding:9px 12px;margin:10px 0;font-size:.9rem}
-  .ng::before{content:"⚠ 不NG";display:block;font-weight:800;color:var(--warn);margin-bottom:3px}
-  .tipbox{background:var(--tip-bg);border-left:4px solid var(--tip-bd);border-radius:8px;padding:9px 12px;margin:10px 0;font-size:.9rem}
+  .ng{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:.92rem;line-height:1.7}
+  .ng::before{content:"⚠ 不NG";display:block;font-weight:800;color:var(--warn);margin-bottom:4px}
+  .tipbox{background:var(--tip-bg);border-left:4px solid var(--tip-bd);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:.92rem;line-height:1.7}
   .tipbox::before{content:"★ 秒懂";display:block;font-weight:800;color:var(--tip-bd);margin-bottom:3px}
   .exl{color:var(--muted);font-size:.86rem}
   .prac{margin-top:10px;border:none;background:var(--brand);color:#fff;font-weight:800;border-radius:999px;
@@ -205,8 +206,10 @@
   @media(max-width:600px){.pgmis{margin-left:0;width:100%}.pgw .pgc{margin-left:0;width:100%}}
   @media(max-width:560px){
     .opts{grid-template-columns:1fr}
-    table.gt{font-size:.84rem}
-    header h1{font-size:1.3rem}
+    table.gt{min-width:0;font-size:.84rem}
+    table.gt th,table.gt td{padding:6px 7px}
+    table.gt td.c{white-space:normal}
+    header h1{font-size:1.25rem}
     .tabs{gap:6px}.tab{font-size:.9rem;padding:10px 4px}
   }
 .qf{margin:10px 0 2px;max-width:460px}.qf svg{width:100%;height:auto;display:block}
@@ -218,20 +221,45 @@
 .chip.book{background:#162640;border-color:#2b3d5c}
 .tab.active,.chip.active,.chip.qunit.active,.btn.primary{background:#205bd8;color:#ffffff;border-color:#205bd8;font-weight:600;box-shadow:0 6px 16px rgba(32,91,216,.3)}
 .btn.primary,.prac,.gcard h2,.src{border-radius:999px}
-.gcard h2,.src{background:#d7ecdf;color:#14223d;font-weight:600}
+.gcard h2{background:rgba(96,165,250,.15);color:#93c5fd;border:1px solid rgba(96,165,250,.28);font-weight:700}
+.src{background:rgba(96,165,250,.16);color:#93c5fd;font-weight:700}
+.src.exam{background:rgba(251,146,60,.18);color:#fb923c}
+.gcard{padding:20px 22px 18px;margin:16px 0;scroll-margin-top:76px}
+.unitbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+.unitbar .chip{padding:5px 13px;font-size:.82rem}
+#learn.active{display:block}
+@media(min-width:1024px){
+  #learn.active{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px 22px;align-items:start}
+  #learn .unitbar{grid-column:1 / -1;margin-bottom:2px}
+  #learn .toc{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow-y:auto;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;background:#162032;border:1px solid #2b3d5c;border-radius:16px;padding:12px;margin:0;gap:4px}
+  #learn .toc .tocu{text-align:left;padding:6px 8px 2px;margin:6px 0 2px;border-top:1px solid #253349}
+  #learn .toc .tocu:first-child{border-top:none;margin-top:0}
+  #learn .toc a{display:block;border-radius:9px;padding:6px 10px;border:none;background:transparent;color:#cbd5e1;font-weight:600;transition:.15s}
+  #learn .toc a:hover,#learn .toc a.on{background:rgba(32,91,216,.24);color:#93c5fd}
+  #learn .lpane.active{min-width:0}
+  #learn .uhead:first-of-type{margin-top:0}
+}
+.backtop{position:fixed;right:18px;bottom:22px;z-index:50;width:42px;height:42px;border-radius:999px;border:1px solid #3b5580;background:rgba(22,38,64,.92);color:#93c5fd;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;transition:.15s}
+.backtop.show{display:flex}
+.backtop:hover{background:#205bd8;color:#fff;border-color:#205bd8}
 .prac{background:#205bd8;color:#ffffff;font-weight:600}
 .xroot{background:#162640;color:#f1f5f9;border:1.5px solid #205bd8;border-radius:12px}
 .uhead{background:#162640;color:#f1f5f9;border:1px solid #2b3d5c;border-left:5px solid #205bd8;border-radius:12px}
+.twrap{border-radius:10px;border:1px solid #2b3d5c}
 table.gt{background:#162032;color:var(--ink)}
 table.gt th{background:#162640;color:#93c5fd;border-color:#334155}
 table.gt td{border-color:#2b3d5c}
-.hl{background:rgba(243,219,112,.22);color:#f3db70;border-radius:4px;padding:1px 5px}
+.hl{background:rgba(244,114,182,.16);color:#f472b6;border-radius:4px;padding:1px 5px}
+b.kw{color:#34d399}
 .xleaf span{color:var(--muted)}
 .en{color:#93c5fd}
-.rd{color:#fca5a5}
-.xp mark{background:rgba(243,219,112,.24);color:#f3db70;border-radius:4px;padding:0 3px}
-.opt.right,.fb.ok,.pgst.done{background:rgba(32,91,216,.20);border-color:#3b82f6}
-.opt.wrong,.fb.no,.xp tr.mine td{background:rgba(174,67,53,.20);border-color:#ef4444}
+.rd{color:#fb7185}
+.xp mark{background:rgba(244,114,182,.20);color:#f472b6;border-radius:4px;padding:0 3px}
+.opt{transition:transform .12s cubic-bezier(.22,1,.36,1),border-color .15s,background-color .15s}
+.opt:not(:disabled):hover{border-color:#60a5fa;background:#26354d}
+.opt:not(:disabled):active{transform:scale(.985)}
+.opt.right,.fb.ok,.pgst.done{background:rgba(74,222,128,.14);border-color:#4ade80;color:#86efac}
+.opt.wrong,.fb.no,.xp tr.mine td{background:rgba(248,113,113,.14);border-color:#f87171;color:#fca5a5}
 .xp .mn{background:#162640;border-left-color:#205bd8}
 .searchbar input{border-radius:12px;border:1px solid #334155;background:#162032;color:var(--ink)}
 .qf svg{background:#ffffff;border-radius:8px;padding:4px}
@@ -239,9 +267,13 @@ table.gt td{border-color:#2b3d5c}
 </head>
 <body>
 <header>
-  <h1>📘 英文文法學習網</h1>
-  <p>EASON 的文法教室：學習重點＋練習題</p>
-  <div class="links"><a href="https://anitatsai13.github.io/english-vocab-site/">🔤 英文單字學習網</a><a href="https://anitatsai13.github.io/english-question-bank/">📚 英文題庫練習網</a></div>
+  <div class="hinner">
+    <div class="hbrand">
+      <h1>📘 英文文法學習網</h1>
+      <p>EASON 的文法教室：學習重點＋練習題</p>
+    </div>
+    <div class="links"><a href="https://anitatsai13.github.io/english-vocab-site/">🔤 英文單字學習網</a><a href="https://anitatsai13.github.io/english-question-bank/">📚 英文題庫練習網</a></div>
+  </div>
 </header>
 <div class="wrap">
   <div class="searchbar"><input id="sbox" type="search" placeholder="🔍 搜尋：文法重點、題目、解析…"></div>
@@ -256,6 +288,7 @@ table.gt td{border-color:#2b3d5c}
 
   <!-- ================= 學習重點 ================= -->
   <div class="panel active" id="learn">
+    <div class="unitbar" id="unitBar"></div>
     <div class="toc" id="toc"></div>
 
     <div class="lpane" id="learn-b1">
@@ -2946,24 +2979,66 @@ function renderBooks(){
     box.appendChild(b);
   });
 }
+let activeUnit="all";
+function applyUnitFilter(pane){
+  if(!pane)return;
+  let curUnit="intro";
+  Array.prototype.forEach.call(pane.children,el=>{
+    if(el.classList.contains("uhead")){
+      const b=el.querySelector("b");
+      curUnit=b?b.textContent.trim():el.textContent.trim();
+      el.style.display=(activeUnit==="all"||activeUnit===curUnit)?"":"none";
+    }else if(el.classList.contains("gcard")||el.classList.contains("utodo")||el.classList.contains("unote")){
+      if(activeUnit==="all"){el.style.display="";}
+      else if(curUnit==="intro"){el.style.display="none";}
+      else{el.style.display=(activeUnit===curUnit)?"":"none";}
+    }
+  });
+}
 function updateBook(){
+  activeUnit="all";
   renderBooks();
   document.querySelectorAll(".lpane").forEach(p=>p.classList.toggle("active",p.id==="learn-"+book));
   const toc=$("toc");toc.innerHTML="";
+  const ubar=$("unitBar");if(ubar)ubar.innerHTML="";
   const pane=$("learn-"+book);
+  const units=[];
+  let curUnit="intro";
   if(pane)Array.prototype.forEach.call(pane.children,el=>{
     if(el.classList.contains("uhead")){
-      const s=document.createElement("span");s.className="tocu";
       const b=el.querySelector("b"),sp=el.querySelector("span");
+      curUnit=b?b.textContent.trim():el.textContent.trim();
+      units.push(curUnit);
+      const s=document.createElement("span");s.className="tocu";s.dataset.unit=curUnit;
       s.textContent=(b?b.textContent:el.textContent)+(sp?"　"+sp.textContent:"");
       toc.appendChild(s);
     }else if(el.classList.contains("gcard")){
       const h=el.querySelector("h2");if(!h)return;
-      const a=document.createElement("a");a.href="#"+el.id;
+      const a=document.createElement("a");a.href="#"+el.id;a.dataset.unit=curUnit;
       a.textContent=h.textContent.replace(/^\d+\s*/,"");
+      a.onclick=()=>{toc.querySelectorAll("a").forEach(x=>x.classList.remove("on"));a.classList.add("on");};
       toc.appendChild(a);
     }
   });
+  if(ubar&&units.length>1){
+    const mkU=(val,label)=>{
+      const btn=document.createElement("button");
+      btn.className="chip"+(activeUnit===val?" active":"");
+      btn.textContent=label;
+      btn.onclick=()=>{
+        activeUnit=val;
+        ubar.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===btn));
+        applyUnitFilter(pane);
+        toc.querySelectorAll("[data-unit]").forEach(x=>{
+          x.style.display=(val==="all"||x.dataset.unit===val)?"":"none";
+        });
+      };
+      ubar.appendChild(btn);
+    };
+    mkU("all","全部單元");
+    units.forEach(u=>mkU(u,u));
+  }
+  applyUnitFilter(pane);
   renderChips();
 }
 document.querySelectorAll(".gcard").forEach((c,i)=>{
@@ -3056,8 +3131,8 @@ function qRender(){
   h+='<div>'+((q.src||q.rate)?'<span class="src'+(isExam?" exam":"")+'">'+esc(q.src)+(q.rate?("　通過率"+q.rate+"%"):"")+'</span>':'')+'<span class="qno">第 '+(QZ.i+1)+' / '+n+' 題　｜　<span class="score">得分 '+QZ.score+'</span>　｜　'+esc(q.topic)+'　｜　'+qTag(q)+'</span></div>';
   h+='<div class="stem">'+rep(q.q)+'</div><div class="opts">';
   q.opts.forEach((o,i)=>{h+='<button class="opt" data-i="'+i+'">('+"ABCD"[i]+') '+esc(o)+'</button>';});
-  h+='</div><div class="fb" id="fb"></div><div class="xp" id="xp"></div>';
-  h+='<div class="nav"><button class="btn ghost" id="quitBtn">結束</button><button class="btn primary" id="nextBtn" style="display:none">下一題 ▶</button></div></div>';
+  h+='</div><div class="nav"><button class="btn ghost" id="quitBtn">結束</button><button class="btn primary" id="nextBtn" style="display:none">下一題 ▶</button></div>';
+  h+='<div class="fb" id="fb"></div><div class="xp" id="xp"></div></div>';
   $("qbox").innerHTML=h;
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>qAnswer(+b.dataset.i));
   $("quitBtn").onclick=qEnd;
@@ -3530,6 +3605,11 @@ $("sbox").addEventListener("input",()=>{clearTimeout(sTimer);sTimer=setTimeout(r
 loadSession();
 if(CLOUD&&loggedIn())syncDown().then(()=>{if(document.querySelector("#wrong.active"))renderWrong();if(document.querySelector("#progress.active"))renderProgress();}).catch(()=>{});
 updateBook();
+const backTop=document.createElement("button");
+backTop.id="backTop";backTop.className="backtop";backTop.title="回到頂部";backTop.textContent="↑";
+backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+document.body.appendChild(backTop);
+addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{passive:true});
 </script>
 </body>
 </html>
