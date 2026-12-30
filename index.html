@@ -329,8 +329,10 @@ b.kw{color:var(--Tf34d399)}
   .deck-slide{display:none}
   .deck-slide.active{display:block;animation:fade .18s}
   .deck-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-  .deck-item{padding:8px 11px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.9rem;line-height:1.6}
-  .deck-tp{display:inline-block;font-size:.76rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--brand-l);color:var(--brand-d);margin-right:6px}
+  .deck-item{padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.9rem;line-height:1.65}
+  .deck-tp{display:inline-block;font-size:.76rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--brand-l);color:var(--brand-d);margin-bottom:4px}
+  .deck-lines{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+  .deck-line{padding-left:1em;text-indent:-.8em}
   .deck-item.ng{border-left:3px solid var(--bad)}
   .deck-item.tip{border-left:3px solid var(--ok)}
   .deck-ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
@@ -3855,14 +3857,21 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
       const el=document.createElement('section');
       el.className='deck';
       let cur=0;
+      const fmtLines=arr=>'<div class="deck-lines">'+arr.filter(Boolean).map(x=>'<div class="deck-line">• '+x+'</div>').join('')+'</div>';
+      const splitPts=s=>String(s||'').split(/；|(?<=。)\s*(?=[^<])|(?:\s+|^)／(?:\s+|$)/).map(x=>x.trim()).filter(x=>x&&!/^(?:用法|規則|例子|項目|句型)(?:\s*[｜|]\s*(?:用法|規則|例子|項目|句型|說明|例句))+$/.test(x.replace(/<[^>]+>/g,'')));
       const render=()=>{
         const tabs=d.slides.map((s,i)=>'<button type="button" class="deck-tab'+(i===cur?' active':'')+'" data-i="'+i+'">'+(i+1)+'. '+s.title.replace(/^[^\s]+\s*/,'')+'</button>').join('');
         const slides=d.slides.map((s,i)=>{
           let itemsHtml='';
           if(i===1){
-            itemsHtml=s.items.map(it=>'<li class="deck-item"><span class="deck-tp">'+it.topic+'</span>'+(it.rows||[]).join('<br>')+'</li>').join('');
+            itemsHtml=s.items.map(it=>'<li class="deck-item"><span class="deck-tp">'+it.topic+'</span>'+fmtLines(it.rows||[])+'</li>').join('');
           }else{
-            itemsHtml=s.items.map(it=>'<li class="deck-item'+(it.kind?' '+it.kind:'')+'"><span class="deck-tp">'+it.topic+'</span>'+(it.kind==='ng'?'⚠️ ':'')+(it.kind==='tip'?'💡 ':'')+it.text+'</li>').join('');
+            itemsHtml=s.items.map(it=>{
+              const pfx=(it.kind==='ng'?'⚠️ ':'')+(it.kind==='tip'?'💡 ':'');
+              const lines=splitPts(it.text);
+              if(lines.length&&pfx)lines[0]=pfx+lines[0];
+              return '<li class="deck-item'+(it.kind?' '+it.kind:'')+'"><span class="deck-tp">'+it.topic+'</span>'+fmtLines(lines)+'</li>';
+            }).join('');
           }
           return '<div class="deck-slide'+(i===cur?' active':'')+'"><ul class="deck-list">'+(itemsHtml||'<li class="deck-item">本頁無額外項目</li>')+'</ul></div>';
         }).join('');
