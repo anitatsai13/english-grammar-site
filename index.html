@@ -3875,7 +3875,7 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
         return fmtRow(x);
       }).filter(Boolean).join('')+'</div>';
       const splitPts=s=>{
-        let t=String(s||'').replace(/<mark class="hl">\s*<\/mark>/g,'').replace(/([○◯✗✘×])\s+/g,'$1\n').replace(/\s*[・•]\s*/g,'\n').replace(/：\s*\n/g,'：\n');
+        let t=String(s||'').replace(/<mark class="hl">(\s*[・•]\s*)/g,'$1<mark class="hl">').replace(/<mark class="hl">\s*<\/mark>/g,'').replace(/([○◯✗✘×])\s+/g,'$1\n').replace(/\s*[・•]\s*/g,'\n').replace(/：\s*\n/g,'：\n');
         return t.split(/\n|；|(?<=。[）)」】]?)\s*(?![）)」】<])|(?:\s+|^)／(?:\s+|$)/).map(x=>x.trim()).filter(x=>x&&!/^[）)」】]+$/.test(x)&&!isHdr(x));
       };
       const render=()=>{
