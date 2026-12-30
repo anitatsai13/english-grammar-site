@@ -3926,17 +3926,36 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
           curSlide.querySelectorAll('.deck-lines').forEach(dl=>dl.setAttribute('contenteditable','true'));
           const applyMark=(add)=>{
             const sel=window.getSelection();
-            if(!sel||sel.rangeCount===0||sel.isCollapsed)return;
+            if(!sel||sel.rangeCount===0)return;
             const range=sel.getRangeAt(0);
             if(!curSlide.contains(range.commonAncestorContainer))return;
             if(add){
+              if(sel.isCollapsed)return;
               const mk=document.createElement('mark');mk.className='hl';
               try{range.surroundContents(mk);}catch(_){const f=range.extractContents();mk.appendChild(f);range.insertNode(mk);}
               sel.removeAllRanges();
             }else{
-              const txt=document.createTextNode(range.toString());
-              range.deleteContents();range.insertNode(txt);
-              curSlide.querySelectorAll('mark.hl').forEach(m=>{if(!m.textContent.trim())m.remove();});
+              const anc=range.commonAncestorContainer;
+              const singleMk=(anc.nodeType===1?anc:anc.parentElement).closest('mark.hl');
+              if(singleMk&&curSlide.contains(singleMk)){
+                if(sel.isCollapsed||range.toString().trim()===singleMk.textContent.trim()){
+                  singleMk.replaceWith(...singleMk.childNodes);
+                }else{
+                  const rBefore=document.createRange();rBefore.setStartBefore(singleMk);rBefore.setEnd(range.startContainer,range.startOffset);
+                  const rAfter=document.createRange();rAfter.setStart(range.endContainer,range.endOffset);rAfter.setEndAfter(singleMk);
+                  const bTxt=rBefore.toString(),mTxt=range.toString(),aTxt=rAfter.toString();
+                  const frag=document.createDocumentFragment();
+                  if(bTxt){const m1=document.createElement('mark');m1.className='hl';m1.textContent=bTxt;frag.appendChild(m1);}
+                  frag.appendChild(document.createTextNode(mTxt));
+                  if(aTxt){const m2=document.createElement('mark');m2.className='hl';m2.textContent=aTxt;frag.appendChild(m2);}
+                  singleMk.replaceWith(frag);
+                }
+              }else{
+                curSlide.querySelectorAll('mark.hl').forEach(mk=>{
+                  if(range.intersectsNode(mk))mk.replaceWith(...mk.childNodes);
+                });
+              }
+              curSlide.normalize();
               sel.removeAllRanges();
             }
           };
