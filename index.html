@@ -3857,8 +3857,17 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
       const el=document.createElement('section');
       el.className='deck';
       let cur=0;
-      const fmtLines=arr=>'<div class="deck-lines">'+arr.filter(Boolean).map(x=>'<div class="deck-line">• '+x+'</div>').join('')+'</div>';
-      const splitPts=s=>String(s||'').split(/；|(?<=。)\s*(?=[^<])|(?:\s+|^)／(?:\s+|$)/).map(x=>x.trim()).filter(x=>x&&!/^(?:用法|規則|例子|項目|句型)(?:\s*[｜|]\s*(?:用法|規則|例子|項目|句型|說明|例句))+$/.test(x.replace(/<[^>]+>/g,'')));
+      const fmtLines=arr=>'<div class="deck-lines">'+arr.filter(Boolean).map(x=>{
+        const m=x.match(/^(.*?)(?:\s*[○◯]\s*)$/);
+        if(m)return '<div class="deck-line" style="color:var(--ok)">⭕ '+m[1].trim()+'</div>';
+        const m2=x.match(/^(.*?)(?:\s*[✗✘×]\s*)$/);
+        if(m2)return '<div class="deck-line" style="color:var(--bad)">❌ '+m2[1].trim()+'</div>';
+        return '<div class="deck-line">• '+x+'</div>';
+      }).join('')+'</div>';
+      const splitPts=s=>{
+        let t=String(s||'').replace(/([○◯✗✘×])\s+/g,'$1\n').replace(/\s*[・•]\s*/g,'\n').replace(/：\s*\n/g,'：\n');
+        return t.split(/\n|；|(?<=。)\s*(?=[^<])|(?:\s+|^)／(?:\s+|$)/).map(x=>x.trim()).filter(x=>x&&!/^(?:用法|規則|例子|項目|句型)(?:\s*[｜|]\s*(?:用法|規則|例子|項目|句型|說明|例句))+$/.test(x.replace(/<[^>]+>/g,'')));
+      };
       const render=()=>{
         const tabs=d.slides.map((s,i)=>'<button type="button" class="deck-tab'+(i===cur?' active':'')+'" data-i="'+i+'">'+(i+1)+'. '+s.title.replace(/^[^\s]+\s*/,'')+'</button>').join('');
         const slides=d.slides.map((s,i)=>{
