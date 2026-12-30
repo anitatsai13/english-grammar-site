@@ -339,6 +339,7 @@ b.kw{color:var(--Tf34d399)}
   .deck-nav{font:inherit;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
   .deck-nav:disabled{opacity:.4;cursor:default}
   .hl{background:#fef08a;color:#1e293b;padding:1px 4px;border-radius:4px;font-weight:700}
+  .hl:empty{display:none}
 </style>
 </head>
 <body>
@@ -3878,7 +3879,8 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
         return fmtRow(x);
       }).filter(Boolean).join('')+'</div>';
       const splitPts=s=>{
-        let t=String(s||'').replace(/<mark class="hl">(\s*[・•]\s*)/g,'$1<mark class="hl">').replace(/<mark class="hl">\s*<\/mark>/g,'').replace(/([○◯✗✘×])\s+/g,'$1\n').replace(/\s*[・•]\s*/g,'\n').replace(/：\s*\n/g,'：\n');
+        let t=String(s||'').replace(/([○◯✗✘×])\s+/g,'$1\n').replace(/\s*[・•]\s*/g,'\n').replace(/：\s*\n/g,'：\n');
+        t=t.replace(/<mark class="hl">([\s\S]*?)<\/mark>/g,(_,inn)=>inn.split(/([；\n])/).map(p=>(p==='；'||p==='\n'||!p.trim())?p:'<mark class="hl">'+p+'</mark>').join(''));
         return t.split(/\n|；|(?<=。[）)」】]?)\s*(?![）)」】<])|(?:\s+|^)／(?:\s+|$)/).map(x=>x.trim()).filter(x=>x&&!/^[）)」】]+$/.test(x)&&!isHdr(x));
       };
       const render=()=>{
