@@ -3865,6 +3865,10 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
       const fmtRow=r=>{
         const cols=r.split(/\s*[｜|]\s*/).map(c=>c.trim()).filter(Boolean);
         if(cols.length>1){
+          if(cols[0].replace(/<[^>]+>/g,'').length<=6){
+            cols[1]='<b>'+cols[0]+'</b>：'+cols[1];
+            cols.shift();
+          }
           return '<div class="deck-cmp">'+cols.map(c=>'<div class="deck-line">• '+c.replace(/\s+=\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;= ').replace(/(?<=。[）)」】]?)\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;')+'</div>').join('')+'</div>';
         }
         return '<div class="deck-line">• '+r.replace(/\s+=\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;= ').replace(/(?<=。[）)」】]?)\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;')+'</div>';
