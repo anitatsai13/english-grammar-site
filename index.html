@@ -3857,13 +3857,16 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
       const el=document.createElement('section');
       el.className='deck';
       let cur=0;
-      const isHdr=x=>/^(?:用法|規則|例子|例句|項目|句型|問句|答句|介系詞|授與動詞|種類|分類|說明|人稱|主格|受格|所有格|原級|比較級|最高級)(?:\s*[｜|]\s*(?:用法|規則|例子|例句|項目|句型|問句|答句|介系詞|授與動詞|種類|分類|說明|人稱|主格|受格|所有格|原級|比較級|最高級))+$/.test(x.replace(/<[^>]+>/g,'').trim());
+      const isHdr=x=>{
+        const cols=x.replace(/<[^>]+>/g,'').split(/\s*[｜|]\s*/).map(c=>c.trim()).filter(Boolean);
+        return cols.length>=2&&cols.every(c=>c.length<=6&&!/[。？！.?!A-Za-z]{2,}/.test(c));
+      };
       const fmtRow=r=>{
         const cols=r.split(/\s*[｜|]\s*/).map(c=>c.trim()).filter(Boolean);
         if(cols.length>1){
-          return '<div class="deck-cmp">'+cols.map(c=>'<div class="deck-line">• '+c.replace(/\s+=\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;= ')+'</div>').join('')+'</div>';
+          return '<div class="deck-cmp">'+cols.map(c=>'<div class="deck-line">• '+c.replace(/\s+=\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;= ').replace(/(?<=。[）)」】]?)\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;')+'</div>').join('')+'</div>';
         }
-        return '<div class="deck-line">• '+r.replace(/\s+=\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;= ')+'</div>';
+        return '<div class="deck-line">• '+r.replace(/\s+=\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;= ').replace(/(?<=。[）)」】]?)\s+(?=[A-Z<])/g,'<br>&nbsp;&nbsp;')+'</div>';
       };
       const fmtLines=arr=>'<div class="deck-lines">'+arr.filter(x=>x&&!isHdr(x)).map(x=>{
         x=x.replace(/<mark class="hl">\s*<\/mark>/g,'').trim();
