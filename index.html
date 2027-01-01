@@ -347,6 +347,11 @@ b.kw{color:var(--Tf34d399)}
   .deck-edit-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;margin-bottom:10px;border-radius:10px;background:var(--brand-l);border:1px solid var(--brand)}
   .deck-slide.editing .deck-item{border-style:dashed;border-color:var(--brand);outline:none}
   .deck-slide.editing .deck-lines{outline:none;cursor:text}
+  .deck-dots{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .deck-dot{width:8px;height:8px;border-radius:999px;background:var(--line);border:none;padding:0;cursor:pointer;transition:all .18s}
+  .deck-dot.active{width:22px;background:var(--brand)}
+  .deck-slide.active .deck-item{display:none}
+  .deck-slide.active .deck-item.card-on{display:block;animation:fade .18s}
   .hl{background:#fef08a;color:#1e293b;padding:1px 4px;border-radius:4px;font-weight:700}
   .hl:empty{display:none}
 </style>
@@ -3870,7 +3875,7 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
       if(!d)return;
       const el=document.createElement('section');
       el.className='deck';
-      let cur=0,editing=false;
+      let cur=0,sub=0,editing=false;
       const isHdr=x=>{
         const cols=x.replace(/<[^>]+>/g,'').split(/\s*[｜|]\s*/).map(c=>c.trim()).filter(Boolean);
         return cols.length>=2&&cols.every(c=>c.length<=6&&!/[。？！.?!A-Za-z]{2,}/.test(c));
@@ -3922,7 +3927,7 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
         el.innerHTML='<div class="deck-hd"><div class="deck-title">📑 '+d.u+' 重點濃縮簡報</div><div class="deck-tools"><div class="deck-tabs">'+tabs+'</div><button type="button" class="deck-nav" id="dkEdit">'+(editing?'✕ 取消編輯':'✏️ 手動編輯')+'</button></div></div>'
           +editBar
           +slides
-          +'<div class="deck-ft"><button type="button" class="deck-nav" data-go="-1"'+(cur===0||editing?' disabled':'')+'>◀ 上一頁</button><span>第 '+(cur+1)+' / '+d.slides.length+' 頁'+(edits[dkey+'|'+cur]?'（已自訂）':'')+'</span><button type="button" class="deck-nav" data-go="1"'+(cur===d.slides.length-1||editing?' disabled':'')+'>下一頁 ▶</button></div>';
+          +'<div class="deck-ft"><button type="button" class="deck-nav" id="dkPrev">← 上一張</button><div class="deck-dots" id="dkDots"></div><button type="button" class="deck-nav" id="dkNext" style="background:var(--brand);color:#fff;border-color:var(--brand)">下一張 →</button></div>';
         const curSlide=el.querySelector('.deck-slide.active');
         if(curSlide&&edits[dkey+'|'+cur]){
           curSlide.querySelector('.deck-list').innerHTML=edits[dkey+'|'+cur];
@@ -3976,8 +3981,16 @@ addEventListener("scroll",()=>backTop.classList.toggle("show",scrollY>320),{pass
           };
         }
         el.querySelector('#dkEdit').onclick=()=>{editing=!editing;render();};
-        el.querySelectorAll('.deck-tab').forEach(b=>b.onclick=()=>{editing=false;cur=+b.dataset.i;render();});
-        el.querySelectorAll('.deck-nav[data-go]').forEach(b=>b.onclick=()=>{editing=false;cur=Math.max(0,Math.min(d.slides.length-1,cur+ +b.dataset.go));render();});
+        const cards=curSlide?[...curSlide.querySelectorAll('.deck-item')]:[];
+        if(sub>=cards.length)sub=Math.max(0,cards.length-1);
+        cards.forEach((c,idx)=>c.classList.toggle('card-on',idx===sub));
+        const dotsEl=el.querySelector('#dkDots');
+        if(dotsEl)dotsEl.innerHTML=cards.map((_,idx)=>'<button type="button" class="deck-dot'+(idx===sub?' active':'')+'" data-s="'+idx+'"></button>').join('');
+        el.querySelectorAll('.deck-dot').forEach(b=>b.onclick=()=>{editing=false;sub=+b.dataset.s;render();});
+        const prev=el.querySelector('#dkPrev'),next=el.querySelector('#dkNext');
+        if(prev){prev.disabled=editing||(cur===0&&sub===0);prev.onclick=()=>{editing=false;if(sub>0)sub--;else if(cur>0){cur--;sub=99;}render();};}
+        if(next){next.disabled=editing||(cur===d.slides.length-1&&sub>=cards.length-1);next.onclick=()=>{editing=false;if(sub<cards.length-1)sub++;else if(cur<d.slides.length-1){cur++;sub=0;}render();};}
+        el.querySelectorAll('.deck-tab').forEach(b=>b.onclick=()=>{editing=false;cur=+b.dataset.i;sub=0;render();});
       };
       render();
       uh.insertAdjacentElement('afterend',el);
